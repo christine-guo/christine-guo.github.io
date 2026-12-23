@@ -3,8 +3,8 @@ title = "About"
 
 [profile]
 research_interests = [
-  "Formal Verification",
   "Computer Architecture",
+  "Formal Verification",
   "Programming Languages"
 ]
 
