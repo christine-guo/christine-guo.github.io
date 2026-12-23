@@ -5,15 +5,19 @@ import ReactMarkdown from 'react-markdown';
 
 interface AboutProps {
     content: string;
+    title?: string;
 }
 
-export default function About({ content }: AboutProps) {
+export default function About({ content, title }: AboutProps) {
+    const resolvedTitle = title || 'About';
+
     return (
         <motion.section
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
         >
+            <h2 className="mb-4 border-b-2 border-neutral-400 pb-3 text-2xl font-serif font-bold text-primary dark:border-neutral-500">{resolvedTitle}</h2>
             <div className="text-neutral-700 dark:text-neutral-600 leading-relaxed">
                 <ReactMarkdown
                     components={{

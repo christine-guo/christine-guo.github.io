@@ -73,6 +73,7 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                       <About
                         key={section.id}
                         content={section.content || ''}
+                        title={section.title}
                       />
                     );
                   case 'publications':

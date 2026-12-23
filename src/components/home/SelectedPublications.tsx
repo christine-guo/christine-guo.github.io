@@ -21,7 +21,7 @@ export default function SelectedPublications({ publications, title }: SelectedPu
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
         >
-            <div className="flex items-center justify-between pb-4">
+            <div className="mb-4 flex items-center justify-between border-b-2 border-neutral-400 pb-3 dark:border-neutral-500">
                 <h2 className="text-2xl font-serif font-bold text-primary">{resolvedTitle}</h2>
             </div>
             <div className="divide-y divide-neutral-200 dark:divide-neutral-700">
