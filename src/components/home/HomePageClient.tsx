@@ -33,7 +33,6 @@ type PageData =
 export interface HomePageLocaleData {
   author: SiteConfig['author'];
   social: SiteConfig['social'];
-  features: SiteConfig['features'];
   enableOnePageMode?: boolean;
   researchInterests?: string[];
   pagesToShow: PageData[];
@@ -60,7 +59,6 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
           <Profile
             author={data.author}
             social={data.social}
-            features={data.features}
             researchInterests={data.researchInterests}
           />
         </div>
@@ -75,7 +73,6 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                       <About
                         key={section.id}
                         content={section.content || ''}
-                        title={section.title}
                       />
                     );
                   case 'publications':
@@ -84,7 +81,6 @@ export default function HomePageClient({ dataByLocale, defaultLocale }: HomePage
                         key={section.id}
                         publications={section.publications || []}
                         title={section.title}
-                        enableOnePageMode={data.enableOnePageMode}
                       />
                     );
                   case 'list':

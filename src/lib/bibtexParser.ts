@@ -89,11 +89,16 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
       code: tags.code,
       abstract: cleanBibTeXString(tags.abstract),
       description: cleanBibTeXString(tags.description || tags.note),
+      awards: tags.awards
+        ?.split(';')
+        .map((award: string) => cleanBibTeXString(award).trim())
+        .filter(Boolean),
       selected,
+      order: parseInt(tags.order) || undefined,
       preview,
 
       // Store original BibTeX (excluding custom fields)
-      bibtex: reconstructBibTeX(entry, ['selected', 'preview', 'description', 'keywords', 'code']),
+      bibtex: reconstructBibTeX(entry, ['selected', 'order', 'preview', 'description', 'keywords', 'code', 'awards']),
     };
 
     // Clean up undefined fields
@@ -107,6 +112,11 @@ export function parseBibTeX(bibtexContent: string, locale?: string): Publication
   }).sort((a: Publication, b: Publication) => {
     // Sort by year (descending), then by month if available
     if (b.year !== a.year) return b.year - a.year;
+
+    // Allow an explicit order for publications from the same year.
+    if (a.order !== undefined || b.order !== undefined) {
+      return (a.order ?? Number.MAX_SAFE_INTEGER) - (b.order ?? Number.MAX_SAFE_INTEGER);
+    }
 
     // For month comparison, treat missing months as January (1) to ensure they appear last within the year
     const monthA = typeof a.month === 'string' ?

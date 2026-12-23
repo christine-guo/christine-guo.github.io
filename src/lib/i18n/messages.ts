@@ -3,16 +3,6 @@ export interface LocaleMessages {
     all: string;
     copyToClipboard: string;
   };
-  navigation: {
-    openMainMenu: string;
-  };
-  theme: {
-    system: string;
-    light: string;
-    dark: string;
-    currentTheme: string;
-    cycleTheme: string;
-  };
   profile: {
     email: string;
     location: string;
@@ -22,15 +12,10 @@ export interface LocaleMessages {
     send: string;
     sendEmail: string;
     researchInterests: string;
-    like: string;
-    liked: string;
-    thanks: string;
   };
   home: {
-    about: string;
     news: string;
     selectedPublications: string;
-    viewAll: string;
   };
   publications: {
     searchPlaceholder: string;
@@ -38,7 +23,6 @@ export interface LocaleMessages {
     year: string;
     type: string;
     noResults: string;
-    abstract: string;
     bibtex: string;
     code: string;
   };
@@ -53,16 +37,6 @@ const en: LocaleMessages = {
     all: 'All',
     copyToClipboard: 'Copy to clipboard',
   },
-  navigation: {
-    openMainMenu: 'Open main menu',
-  },
-  theme: {
-    system: 'System',
-    light: 'Light',
-    dark: 'Dark',
-    currentTheme: 'Current theme',
-    cycleTheme: 'Click to cycle theme',
-  },
   profile: {
     email: 'Email',
     location: 'Location',
@@ -72,15 +46,10 @@ const en: LocaleMessages = {
     send: 'Send',
     sendEmail: 'Send Email',
     researchInterests: 'Research Interests',
-    like: 'Like',
-    liked: 'Liked',
-    thanks: 'Thanks!',
   },
   home: {
-    about: 'About',
     news: 'News',
     selectedPublications: 'Selected Publications',
-    viewAll: 'View All',
   },
   publications: {
     searchPlaceholder: 'Search publications...',
@@ -88,7 +57,6 @@ const en: LocaleMessages = {
     year: 'Year',
     type: 'Type',
     noResults: 'No publications found matching your criteria.',
-    abstract: 'Abstract',
     bibtex: 'BibTeX',
     code: 'Code',
   },
@@ -103,16 +71,6 @@ const zh: LocaleMessages = {
     all: '全部',
     copyToClipboard: '复制到剪贴板',
   },
-  navigation: {
-    openMainMenu: '打开主菜单',
-  },
-  theme: {
-    system: '跟随系统',
-    light: '浅色',
-    dark: '深色',
-    currentTheme: '当前主题',
-    cycleTheme: '点击切换主题',
-  },
   profile: {
     email: '邮箱',
     location: '地址',
@@ -122,15 +80,10 @@ const zh: LocaleMessages = {
     send: '发送',
     sendEmail: '发送邮件',
     researchInterests: '研究兴趣',
-    like: '点赞',
-    liked: '已点赞',
-    thanks: '感谢支持！',
   },
   home: {
-    about: '关于我',
     news: '动态',
     selectedPublications: '精选论文',
-    viewAll: '查看全部',
   },
   publications: {
     searchPlaceholder: '搜索论文...',
@@ -138,7 +91,6 @@ const zh: LocaleMessages = {
     year: '年份',
     type: '类型',
     noResults: '没有找到符合条件的论文。',
-    abstract: '摘要',
     bibtex: 'BibTeX',
     code: '代码',
   },
